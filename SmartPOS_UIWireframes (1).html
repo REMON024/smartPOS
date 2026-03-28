@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart POS — UI/UX Wireframes</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: #f0f2f5; color: #222; }
+  .cover { background: linear-gradient(135deg,#3C3489,#534AB7); color:#fff; padding:50px 40px; text-align:center; }
+  .cover h1 { font-size:28px; margin-bottom:6px; }
+  .cover p { font-size:15px; opacity:.85; }
+  .cover .sub { font-size:12px; opacity:.65; margin-top:12px; }
+  nav { display:flex; gap:10px; flex-wrap:wrap; padding:16px 28px; background:#fff; border-bottom:2px solid #534AB7; position:sticky; top:0; z-index:100; }
+  nav a { font-size:12px; padding:5px 14px; border-radius:20px; background:#EEEDFE; color:#3C3489; text-decoration:none; font-weight:700; }
+  nav a:hover { background:#534AB7; color:#fff; }
+  .section { max-width:1080px; margin:40px auto; padding:0 20px; }
+  .section-title { font-size:20px; color:#3C3489; border-left:5px solid #534AB7; padding-left:12px; margin-bottom:6px; }
+  .section-desc { font-size:12px; color:#666; margin-bottom:20px; padding-left:17px; }
+  .screens-row { display:flex; gap:20px; flex-wrap:wrap; margin-bottom:40px; }
+  .screen-card { background:#fff; border-radius:16px; border:1px solid #ddd; overflow:hidden; flex:1; min-width:260px; max-width:340px; }
+  .screen-label { font-size:11px; font-weight:700; color:#534AB7; background:#EEEDFE; padding:8px 14px; letter-spacing:.5px; text-transform:uppercase; }
+  /* Device frame */
+  .device { background:#1a1a2e; border-radius:32px; margin:16px auto; width:240px; padding:14px 10px; position:relative; }
+  .device-notch { width:60px; height:10px; background:#000; border-radius:5px; margin:0 auto 10px; }
+  .screen { background:#fff; border-radius:18px; overflow:hidden; min-height:420px; position:relative; }
+  /* UI Components */
+  .status-bar { background:#534AB7; color:#fff; padding:6px 12px; font-size:9px; display:flex; justify-content:space-between; }
+  .top-bar { background:#534AB7; padding:10px 12px; display:flex; align-items:center; gap:8px; }
+  .top-bar .title { color:#fff; font-size:13px; font-weight:700; flex:1; }
+  .top-bar .icon-btn { width:28px; height:28px; background:rgba(255,255,255,.2); border-radius:8px; display:flex; align-items:center; justify-content:center; }
+  .search-bar { margin:10px; background:#f4f4f8; border-radius:10px; padding:8px 12px; display:flex; align-items:center; gap:6px; }
+  .search-bar span { font-size:10px; color:#888; flex:1; }
+  .product-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:0 10px 10px; }
+  .prod-card { background:#f9f9ff; border:1px solid #e0e0f0; border-radius:10px; padding:8px; }
+  .prod-img { background:#E1F5EE; border-radius:8px; height:54px; display:flex; align-items:center; justify-content:center; margin-bottom:6px; font-size:20px; }
+  .prod-name { font-size:9px; font-weight:700; color:#222; }
+  .prod-price { font-size:11px; font-weight:700; color:#534AB7; margin-top:2px; }
+  .prod-stock { font-size:8px; color:#888; }
+  .cart-bar { background:#3C3489; padding:10px 12px; display:flex; justify-content:space-between; align-items:center; }
+  .cart-bar span { color:#fff; font-size:11px; font-weight:700; }
+  .btn-primary { background:#1D9E75; color:#fff; font-size:10px; font-weight:700; padding:6px 14px; border-radius:8px; }
+  .btn-sm { background:#534AB7; color:#fff; font-size:9px; font-weight:700; padding:4px 10px; border-radius:6px; }
+  /* Camera screen */
+  .cam-view { background:#111; height:200px; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; }
+  .cam-crosshair { width:120px; height:80px; border:2px solid #1D9E75; border-radius:8px; position:relative; }
+  .cam-crosshair::before,.cam-crosshair::after { content:''; position:absolute; width:16px; height:16px; border-color:#1D9E75; border-style:solid; }
+  .cam-crosshair::before { top:-2px; left:-2px; border-width:3px 0 0 3px; }
+  .cam-crosshair::after { bottom:-2px; right:-2px; border-width:0 3px 3px 0; }
+  .cam-label { color:#aaa; font-size:9px; margin-top:8px; }
+  .cam-btns { display:flex; gap:8px; padding:10px; justify-content:center; }
+  .cam-btn { width:32px; height:32px; border-radius:50%; background:#534AB7; display:flex; align-items:center; justify-content:center; color:#fff; font-size:14px; }
+  .cam-shutter { width:50px; height:50px; border-radius:50%; background:#fff; border:3px solid #534AB7; }
+  /* Form fields */
+  .form-field { margin:0 10px 6px; }
+  .form-label { font-size:8px; color:#888; font-weight:700; margin-bottom:2px; }
+  .form-input { background:#f4f4f8; border:1px solid #e0e0f0; border-radius:8px; padding:6px 10px; font-size:10px; color:#222; width:100%; display:block; }
+  .form-input.ai-fill { border-color:#1D9E75; background:#f0fff8; }
+  .ai-badge { display:inline-block; background:#1D9E75; color:#fff; font-size:7px; font-weight:700; padding:1px 5px; border-radius:4px; margin-left:4px; }
+  /* Cart items */
+  .cart-item { display:flex; align-items:center; gap:8px; padding:8px 10px; border-bottom:1px solid #f0f0f8; }
+  .cart-item-img { width:32px; height:32px; background:#E1F5EE; border-radius:6px; }
+  .cart-item-info { flex:1; }
+  .cart-item-name { font-size:9px; font-weight:700; }
+  .cart-item-price { font-size:9px; color:#534AB7; }
+  .qty-ctrl { display:flex; align-items:center; gap:4px; }
+  .qty-btn { width:18px; height:18px; background:#EEEDFE; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:11px; color:#534AB7; font-weight:700; }
+  .qty-val { font-size:10px; font-weight:700; min-width:16px; text-align:center; }
+  /* Payment */
+  .pay-method { display:flex; gap:6px; padding:0 10px 8px; flex-wrap:wrap; }
+  .pay-chip { padding:6px 12px; border-radius:20px; font-size:9px; font-weight:700; border:1.5px solid #534AB7; color:#534AB7; }
+  .pay-chip.active { background:#534AB7; color:#fff; }
+  .total-row { display:flex; justify-content:space-between; padding:8px 10px; border-top:1px solid #f0f0f0; }
+  .total-row span { font-size:10px; color:#888; }
+  .total-row strong { font-size:13px; color:#3C3489; font-weight:700; }
+  /* Admin dashboard */
+  .admin-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:8px; }
+  .metric { background:#EEEDFE; border-radius:10px; padding:8px; }
+  .metric-val { font-size:18px; font-weight:700; color:#3C3489; }
+  .metric-label { font-size:8px; color:#534AB7; }
+  .counter-row { display:flex; align-items:center; gap:6px; padding:6px 10px; border-bottom:1px solid #f0f0f0; }
+  .dot { width:8px; height:8px; border-radius:50%; }
+  .dot.green { background:#1D9E75; }
+  .dot.amber { background:#EF9F27; }
+  .counter-name { font-size:9px; font-weight:700; flex:1; }
+  .counter-info { font-size:8px; color:#888; }
+  /* Low stock list */
+  .stock-row { display:flex; align-items:center; gap:6px; padding:6px 10px; border-bottom:1px solid #f0f0f0; }
+  .stock-bar-wrap { flex:1; background:#f0f0f0; border-radius:4px; height:5px; }
+  .stock-bar { height:5px; border-radius:4px; }
+  .tag-low { background:#FCEBEB; color:#A32D2D; font-size:7px; font-weight:700; padding:2px 6px; border-radius:4px; }
+  .tag-ok { background:#E1F5EE; color:#0F6E56; font-size:7px; font-weight:700; padding:2px 6px; border-radius:4px; }
+  /* Bottom nav */
+  .bottom-nav { display:flex; justify-content:space-around; padding:8px 0; border-top:1px solid #eee; background:#fff; }
+  .nav-item { display:flex; flex-direction:column; align-items:center; gap:2px; }
+  .nav-icon { font-size:16px; }
+  .nav-label { font-size:7px; color:#888; }
+  .nav-item.active .nav-label { color:#534AB7; font-weight:700; }
+  /* Analytics */
+  .chart-bar-row { display:flex; align-items:flex-end; gap:4px; padding:0 10px 4px; height:70px; }
+  .bar { flex:1; background:#EEEDFE; border-radius:4px 4px 0 0; min-height:10px; }
+  .bar.highlight { background:#534AB7; }
+  .chart-x { display:flex; gap:4px; padding:0 10px; }
+  .chart-x span { flex:1; font-size:7px; color:#888; text-align:center; }
+  footer { text-align:center; padding:28px; font-size:11px; color:#888; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>Smart POS — UI/UX Wireframe Sketches</h1>
+  <p>Mobile App Screens &amp; Admin Dashboard</p>
+  <div class="sub">Version 1.0 &nbsp;|&nbsp; March 2026 &nbsp;|&nbsp; Design Reference Document</div>
+</div>
+
+<nav>
+  <a href="#s1">Checkout</a>
+  <a href="#s2">Camera Capture</a>
+  <a href="#s3">AI Review Form</a>
+  <a href="#s4">Cart &amp; Payment</a>
+  <a href="#s5">Admin Dashboard</a>
+  <a href="#s6">Inventory</a>
+  <a href="#s7">Analytics</a>
+  <a href="#s8">Return Screen</a>
+</nav>
+
+<!-- SECTION 1: CHECKOUT -->
+<div class="section" id="s1">
+  <div class="section-title">1 — Checkout Counter Screen</div>
+  <p class="section-desc">Main screen for cashier. Product grid with search, active cart, and quick-pay access.</p>
+  <div class="screens-row">
+
+    <div class="screen-card">
+      <div class="screen-label">1a — Product browse</div>
+      <div class="device">
+        <div class="device-notch"></div>
+        <div class="screen">
+          <div class="status-bar"><span>09:42</span><span>Counter 2</span></div>
+          <div class="top-bar">
+            <div class="title">Checkout</div>
+            <div class="icon-btn" style="font-size:12px;color:#fff">&#9776;</div>
+          </div>
+          <div class="search-bar">
+            <span style="font-size:12px;color:#aaa">&#128269;</span>
+            <span>Search or scan product...</span>
+          </div>
+          <div style="padding:0 10px 4px;display:flex;gap:6px;overflow:hidden">
+            <span style="background:#534AB7;color:#fff;font-size:8px;padding:3px 10px;border-radius:12px;white-space:nowrap">All</span>
+            <span style="background:#EEEDFE;color:#534AB7;font-size:8px;padding:3px 10px;border-radius:12px;white-space:nowrap">Food</span>
+            <span style="background:#EEEDFE;color:#534AB7;font-size:8px;padding:3px 10px;border-radius:12px;white-space:nowrap">Drinks</span>
+            <span style="background:#EEEDFE;color:#534AB7;font-size:8px;padding:3px 10px;border-radius:12px;white-space:nowrap">Personal</span>
+          </div>
+          <div class="product-grid">
+            <div class="prod-card">
+              <div class="prod-img">&#127822;</div>
+              <div class="prod-name">Fresh Apple</div>
+              <div class="prod-price">৳ 45.00</div>
+              <div class="prod-stock">Stock: 142</div>
+            </div>
+            <div class="prod-card">
+              <div class="prod-img">&#129371;</div>
+              <div class="prod-name">Mineral Water</div>
+              <div class="prod-price">৳ 25.00</div>
+              <div class="prod-stock">Stock: 80</div>
+            </div>
+            <div class="prod-card">
+              <div class="prod-img">&#127828;</div>
+              <div class="prod-name">Bread Loaf</div>
+              <div class="prod-price">৳ 60.00</div>
+              <div class="prod-stock" style="color:#E24B4A">Low: 5</div>
+            </div>
+            <div class="prod-card">
+              <div class="prod-img">&#129379;</div>
+              <div class="prod-name">Milk 1L</div>
+              <div class="prod-price">৳ 85.00</div>
+              <div class="prod-stock">Stock: 34</div>
+            </div>
+          </div>
+          <div class="cart-bar">
+            <span>3 items &nbsp; ৳ 215.00</span>
+            <div class="btn-primary">View Cart ›</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen-card">
+      <div class="screen-label">1b — Barcode scan active</div>
+      <div class="device">
+        <div class="device-notch"></div>
+        <div class="screen">
+          <div class="status-bar"><span>09:43</span><span>Counter 2</span></div>
+          <div class="top-bar"><div class="title">Scan Product</div><div class="icon-btn" style="font-size:11px;color:#fff">✕</div></div>
+          <div class="cam-view">
+            <div class="cam-crosshair"></div>
+            <div class="cam-label">Align barcode in frame</div>
+            <div style="margin-top:6px;background:rgba(29,158,117,.2);border:1.5px solid #1D9E75;border-radius:4px;padding:3px 12px;">
+              <span style="color:#1D9E75;font-size:9px;font-weight:700">▌▌▌▌ ▌ ▌▌▌ ▌▌ ▌▌▌▌</span>
+            </div>
+            <div style="color:#1D9E75;font-size:8px;margin-top:4px;">8901234567890</div>
+          </div>
+          <!-- matched product card -->
+          <div style="margin:10px;background:#f0fff8;border:1.5px solid #1D9E75;border-radius:10px;padding:8px;display:flex;gap:8px;align-items:center;">
+            <div style="width:40px;height:40px;background:#E1F5EE;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;">&#127829;</div>
+            <div style="flex:1;">
+              <div style="font-size:10px;font-weight:700;">Lays Classic 50g</div>
+              <div style="font-size:9px;color:#534AB7;">৳ 30.00 &nbsp;·&nbsp; Stock: 62</div>
+            </div>
+            <div class="btn-sm">Add +</div>
+          </div>
+          <div style="padding:8px 10px;display:flex;gap:8px;">
+            <div style="flex:1;background:#EEEDFE;border-radius:8px;padding:8px;text-align:center;font-size:9px;color:#3C3489;font-weight:700;">Manual Search</div>
+            <div style="flex:1;background:#534AB7;border-radius:8px;padding:8px;text-align:center;font-size:9px;color:#fff;font-weight:700;">Camera Capture AI ›</div>
+          </div>
+          <div class="bottom-nav">
+            <div class="nav-item"><span class="nav-icon">&#128722;</span><span class="nav-label">Checkout</span></div>
+            <div class="nav-item active"><span class="nav-icon" style="color:#534AB7;">&#128247;</span><span class="nav-label active" style="color:#534AB7;">Scan</span></div>
+            <div class="nav-item"><span class="nav-icon">&#128203;</span><span class="nav-label">Orders</span></div>
+            <div class="nav-item"><span class="nav-icon">&#9881;</span><span class="nav-label">Settings</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SECTION 2: CAMERA CAPTURE -->
+<div class="section" id="s2">
+  <div class="section-title">2 — AI Product Camera Capture</div>
+  <p class="section-desc">Staff points camera at product packaging. AI analyses image and extracts all product information automatically.</p>
+  <div class="screens-row">
+
+    <div class="screen-card">
+      <div class="screen-label">2a — Camera viewfinder</div>
+      <div class="device">
+        <div class="device-notch"></div>
+        <div class="screen">
+          <div class="status-bar"><span>10:05</span><span>Inventory Staff</span></div>
+          <div class="top-bar"><div class="title">Add Product — Camera</div><div class="icon-btn" style="font-size:11px;color:#fff">✕</div></div>
+          <div class="cam-view" style="height:240px;">
+            <div class="cam-crosshair" style="width:160px;height:120px;">
+              <div style="position:absolute;bottom:-24px;left:50%;transform:translateX(-50%);color:#1D9E75;font-size:8px;white-space:nowrap;">Point at product label</div>
+            </div>
+            <div style="position:absolute;top:8px;right:8px;background:rgba(0,0,0,.5);color:#fff;font-size:8px;padding:3px 8px;border-radius:6px;">AI Ready</div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-around;padding:12px;">
+            <div style="width:34px;height:34px;background:#333;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;">&#127774;</div>
+            <div style="width:54px;height:54px;background:#fff;border-radius:50%;border:3px solid #534AB7;"></div>
+            <div style="width:34px;height:34px;background:#333;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;">&#128247;</div>
+          </div>
+          <div style="display:flex;gap:8px;padding:0 10px 10px;">
+            <div style="flex:1;text-align:center;font-size:9px;color:#534AB7;font-weight:700;padding:6px;background:#EEEDFE;border-radius:8px;">&#128247; Camera</div>
+            <div style="flex:1;text-align:center;font-size:9px;color:#888;font-weight:700;padding:6px;background:#f4f4f8;border-radius:8px;">&#128190; Gallery</div>
+            <div style="flex:1;text-align:center;font-size:9px;color:#888;font-weight:700;padding:6px;background:#f4f4f8;border-radius:8px;">&#9998; Manual</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen-card">
+      <div class="screen-label">2b — AI processing</div>
+      <div class="device">
+        <div class="device-notch"></div>
+        <div class="screen">
+          <div class="status-bar"><span>10:05</span><span>Inventory Staff</span></div>
+          <div class="top-bar"><div class="title">Analysing Image...</div></div>
+          <div style="background:#111;height:180px;display:flex;align-items:center;justify-content:center;position:relative;">
+            <div style="width:120px;height:90px;border:2px solid #1D9E75;border-radius:8px;opacity:.6;"></div>
+            <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;">
+              <div style="width:36px;height:36px;border:3px solid #534AB7;border-top-color:transparent;border-radius:50%;animation:spin 1s linear infinite;"></div>
+              <span style="color:#fff;font-size:9px;">AI Vision Model</span>
+            </div>
+          </div>
+          <div style="padding:10px;">
+            <div style="font-size:10px;font-weight:700;color:#3C3489;margin-bottom:8px;">Extracting fields...</div>
+            <div style="display:flex;flex-direction:column;gap:5px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:9px;color:#555;">Product name</span>
+                <div style="width:80px;height:8px;background:#EEEDFE;border-radius:4px;position:relative;overflow:hidden;"><div style="position:absolute;left:0;top:0;height:100%;width:90%;background:#534AB7;border-radius:4px;"></div></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:9px;color:#555;">Price</span>
+                <div style="width:80px;height:8px;background:#EEEDFE;border-radius:4px;position:relative;overflow:hidden;"><div style="position:absolute;left:0;top:0;height:100%;width:75%;background:#534AB7;border-radius:4px;"></div></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:9px;color:#555;">Category</span>
+                <div style="width:80px;height:8px;background:#EEEDFE;border-radius:4px;position:relative;overflow:hidden;"><div style="position:absolute;left:0;top:0;height:100%;width:60%;background:#534AB7;border-radius:4px;"></div></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:9px;color:#555;">Barcode / SKU</span>
+                <div style="width:80px;height:8px;background:#EEEDFE;border-radius:4px;position:relative;overflow:hidden;"><div style="position:absolute;left:0;top:0;height:100%;width:100%;background:#1D9E75;border-radius:4px;"></div></div>
+              </div>
+            </div>
+            <div style="margin-top:10px;background:#FAEEDA;border-radius:8px;padding:6px 10px;font-size:9px;color:#633806;">&#8987; Usually takes 2–5 seconds...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SECTION 3: AI REVIEW FORM -->
+<div class="section" id="s3">
+  <div class="section-title">3 — AI Extraction Review Form</div>
+  <p class="section-desc">After AI extracts product info, staff reviews the pre-filled form. Green fields were auto-filled by AI. Staff edits if needed and confirms.</p>
+  <div class="screens-row">
+
+    <div class="screen-card">
+      <div class="screen-label">3a — AI pre-filled form</div>
+      <div class="device">
+        <div class="device-notch"></div>
+        <div class="screen">
+          <div class="status-bar"><span>10:06</span><span>Inventory Staff</span></div>
+          <div class="top-bar"><div class="title">Review Product Info</div></div>
+          <div style="padding:8px 10px 4px;background:#E1F5EE;border-bottom:1px solid #9FE1CB;">
+            <span style="font-size:9px;color:#085041;font-weight:700;">&#10003; AI extracted 6 fields &nbsp;·&nbsp; </span>
+            <span style="font-size:9px;color:#A32D2D;">1 field needs review</span>
+          </div>
+          <!-- product image row -->
+          <div style="display:flex;gap:8px;padding:8px 10px;">
+            <div style="width:50px;height:50px;background:#EEEDFE;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:24px;">&#127829;</div>
+            <div style="flex:1;">
+              <div style="font-size:8px;color:#888;">Captured image</div>
+              <div style="font-size:8px;color:#534AB7;margin-top:2px;text-decoration:underline;">+ Add more images</div>
+            </div>
+          </div>
+          <div class="form-field">
+            <div class="form-label">Product name <span class="ai-badge">AI</span></div>
+            <div class="form-input ai-fill">Lays Classic Salted 50g</div>
+          </div>
+          <div class="form-field">
+            <div class="form-label">Category <span class="ai-badge">AI</span></div>
+            <div class="form-input ai-fill">Snacks &amp; Crisps</div>
+          </div>
+          <div style="display:flex;gap:6px;padding:0 10px 6px;">
+            <div style="flex:1;">
+              <div class="form-label">Selling price <span class="ai-badge">AI</span></div>
+              <div class="form-input ai-fill" style="width:100%">৳ 30.00</div>
+            </div>
+            <div style="flex:1;">
+              <div class="form-label">Barcode <span class="ai-badge">AI</span></div>
+              <div class="form-input ai-fill" style="width:100%">8901234567890</div>
+            </div>
+          </div>
+          <div class="form-field">
+            <div class="form-label" style="color:#A32D2D;">Cost price &nbsp;<span style="font-size:7px;color:#A32D2D;">&#9888; Enter manually</span></div>
+            <div class="form-input" style="border-color:#E24B4A;background:#fff8f8;">৳ ___</div>
+          </div>
+          <div class="form-field">
+            <div class="form-label">Initial stock qty &nbsp;<span style="font-size:7px;color:#A32D2D;">&#9888; Required</span></div>
+            <div class="form-input" style="border-color:#E24B4A;background:#fff8f8;">___ units</div>
+          </div>
+          <div style="display:flex;gap:6px;padding:8px 10px 10px;">
+            <div style="flex:1;text-align:center;font-size:10px;padding:8px;border:1.5px solid #ccc;border-radius:8px;color:#555;">Discard</div>
+            <div style="flex:2;text-align:center;font-size:10px;padding:8px;background:#534AB7;color:#fff;border-radius:8px;font-weight:700;">Confirm &amp; Save &#10003;</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen-card">
+      <div class="screen-label">3b — Saved confirmation</div>
+      <div class="device">
+        <div class="device-notch"></div>
+        <div class="screen" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:420px;">
+          <div style="width:64px;height:64px;background:#E1F5EE;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;margin-bottom:14px;">&#10003;</div>
+          <div style="font-size:15px;font-weight:700;color:#085041;margin-bottom:4px;">Product Saved!</div>
+          <div style="font-size:10px;color:#555;text-align:center;margin:0 20px;">Lays Classic Salted 50g has been added to inventory and synced to all 4 counters.</div>
+          <div style="margin-top:14px;background:#E1F5EE;border-radius:8px;padding:8px 16px;text-align:center;">
+            <div style="font-size:8px;color:#085041;font-weight:700;">&#128246; All counters updated via WebSocket</div>
+          </div>
+          <div style="margin-top:20px;display:flex;gap:8px;">
+            <div style="font-size:10px;padding:8px 14px;border:1.5px solid #534AB7;border-radius:8px;color:#534AB7;font-weight:700;">Add Another</div>
+            <div style="font-size:10px;padding:8px 14px;background:#534AB7;border-radius:8px;color:#fff;font-weight:700;">Done</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SECTION 4: CART & PAYMENT -->
+<div class="section" id="s4">
+  <div class="section-title">4 — Cart &amp; Payment</div>
+  <p class="section-desc">Cart screen with item management, discount summary, and payment method selection.</p>
+  <div class="screens-row">
+
+    <div class="screen-card">
+      <div class="screen-label">4a — Cart view</div>
+      <div class="device">
+        <div class="device-notch"></div>
+        <div class="screen">
+          <div class="status-bar"><span>10:22</span><span>Counter 2</span></div>
+          <div class="top-bar"><div class="title">Cart (3 items)</div><div class="btn-sm">Hold</div></div>
+          <div class="cart-item">
+            <div class="cart-item-img" style="display:flex;align-items:center;justify-content:center;font-size:18px;">&#127822;</div>
+            <div class="cart-item-info"><div class="cart-item-name">Fresh Apple ×1</div><div class="cart-item-price">৳ 45.00</div></div>
+            <div class="qty-ctrl"><div class="qty-btn">−</div><div class="qty-val">1</div><div class="qty-btn">+</div></div>
+          </div>
+          <div class="cart-item">
+            <div class="cart-item-img" style="display:flex;align-items:center;justify-content:center;font-size:18px;">&#129379;</div>
+            <div class="cart-item-info"><div class="cart-item-name">Milk 1L</div><div class="cart-item-price">৳ 85.00</div></div>
+            <div class="qty-ctrl"><div class="qty-btn">−</div><div class="qty-val">1</div><div class="qty-btn">+</div></div>
+          </div>
+          <div class="cart-item">
+            <div class="cart-item-img" style="display:flex;align-items:center;justify-content:center;font-size:18px;">&#127829;</div>
+            <div class="cart-item-info">
+              <div class="cart-item-name">Lays Classic 50g</div>
+              <div style="display:flex;gap:4px;align-items:center;"><div class="cart-item-price">৳ 27.00</div><span style="font-size:7px;color:#888;text-decoration:line-through;">৳ 30.00</span></div>
+            </div>
+            <div class="qty-ctrl"><div class="qty-btn">−</div><div class="qty-val">2</div><div class="qty-btn">+</div></div>
+          </div>
+          <div style="background:#f8f8ff;margin:6px 10px;border-radius:8px;padding:6px 10px;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:3px;"><span style="font-size:9px;color:#888;">Subtotal</span><span style="font-size:9px;">৳ 212.00</span></div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:3px;"><span style="font-size:9px;color:#1D9E75;">Discount (10%)</span><span style="font-size:9px;color:#1D9E75;">−৳ 21.20</span></div>
+            <div style="display:flex;justify-content:space-between;"><span style="font-size:9px;color:#888;">VAT (15%)</span><span style="font-size:9px;">৳ 28.62</span></div>
+          </div>
+          <div class="total-row"><span>Total</span><strong>৳ 219.42</strong></div>
+          <div style="padding:8px 10px;"><div style="background:#534AB7;color:#fff;text-align:center;border-radius:10px;padding:10px;font-size:12px;font-weight:700;">Proceed to Payment ›</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen-card">
+      <div class="screen-label">4b — Payment screen</div>
+      <div class="device">
+        <div class="device-notch"></div>
+        <div class="screen">
+          <div class="status-bar"><span>10:23</span><span>Counter 2</span></div>
+          <div class="top-bar"><div class="title">Payment</div></div>
+          <div style="text-align:center;padding:16px 0 10px;">
+            <div style="font-size:10px;color:#888;margin-bottom:4px;">Amount Due</div>
+            <div style="font-size:28px;font-weight:700;color:#3C3489;">৳ 219.42</div>
+          </div>
+          <div style="padding:0 10px 6px;font-size:9px;font-weight:700;color:#555;">Select Payment Method</div>
+          <div class="pay-method">
+            <div class="pay-chip active">&#128179; Card</div>
+            <div class="pay-chip">&#128181; Cash</div>
+            <div class="pay-chip">&#128247; QR</div>
+            <div class="pay-chip">&#128242; Wallet</div>
+          </div>
+          <div style="margin:8px 10px;background:#f4f4f8;border-radius:10px;padding:10px;text-align:center;">
+            <div style="font-size:9px;color:#888;margin-bottom:6px;">Tap card / insert / swipe</div>
+            <div style="width:60px;height:40px;background:#EEEDFE;border-radius:6px;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:22px;">&#128179;</div>
+            <div style="font-size:8px;color:#534AB7;margin-top:6px;">Contactless ready</div>
+          </div>
+          <div style="padding:0 10px;display:flex;gap:6px;align-items:center;margin-bottom:8px;">
+            <div style="flex:1;height:1px;background:#eee;"></div>
+            <span style="font-size:8px;color:#888;">or enter amount</span>
+            <div style="flex:1;height:1px;background:#eee;"></div>
+          </div>
+          <div style="margin:0 10px;background:#f4f4f8;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:700;color:#222;text-align:right;">৳ 219.42</div>
+          <div style="padding:10px 10px 8px;"><div style="background:#1D9E75;color:#fff;text-align:center;border-radius:10px;padding:10px;font-size:12px;font-weight:700;">Confirm Payment &#10003;</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SECTION 5: ADMIN DASHBOARD -->
+<div class="section" id="s5">
+  <div class="section-title">5 — Admin / Manager Dashboard</div>
+  <p class="section-desc">Manager overview: live counter status, today's sales summary, and quick navigation.</p>
+  <div class="screens-row">
+
+    <div class="screen-card">
+      <div class="screen-label">5a — Dashboard home</div>
+      <div class="device">
+        <div class="device-notch"></div>
+        <div class="screen">
+          <div class="status-bar"><span>11:00</span><span>Manager</span></div>
+          <div style="background:#3C3489;padding:10px 12px;">
+            <div style="color:#AFA9EC;font-size:9px;">Good morning, Rafiq</div>
+            <div style="color:#fff;font-size:13px;font-weight:700;">Dashboard</div>
+          </div>
+          <div class="admin-grid">
+            <div class="metric"><div class="metric-val">৳ 48,210</div><div class="metric-label">Today's sales</div></div>
+            <div class="metric"><div class="metric-val">284</div><div class="metric-label">Transactions</div></div>
+            <div class="metric"><div class="metric-val">4/4</div><div class="metric-label">Counters active</div></div>
+            <div class="metric" style="background:#FCEBEB;"><div class="metric-val" style="color:#A32D2D;">7</div><div class="metric-label" style="color:#A32D2D;">Low stock alerts</div></div>
+          </div>
+          <div style="padding:6px 10px 4px;font-size:9px;font-weight:700;color:#555;">Live Counters</div>
+          <div class="counter-row"><div class="dot green"></div><div class="counter-name">Counter 1 — Aisha</div><div class="counter-info">৳ 12,400 · 72 txn</div></div>
+          <div class="counter-row"><div class="dot green"></div><div class="counter-name">Counter 2 — Rahim</div><div class="counter-info">৳ 11,050 · 68 txn</div></div>
+          <div class="counter-row"><div class="dot green"></div><div class="counter-name">Counter 3 — Priya</div><div class="counter-info">৳ 9,880 · 61 txn</div></div>
+          <div class="counter-row"><div class="dot amber"></div><div class="counter-name">Counter 4 — Karim</div><div class="counter-info">Idle · Last 8 min ago</div></div>
+          <div class="bottom-nav">
+            <div class="nav-item active"><span class="nav-icon" style="color:#534AB7;">&#127968;</span><span class="nav-label" style="color:#534AB7;">Home</span></div>
+            <div class="nav-item"><span class="nav-icon">&#128203;</span><span class="nav-label">Orders</span></div>
+            <div class="nav-item"><span class="nav-icon">&#128230;</span><span class="nav-label">Inventory</span></div>
+            <div class="nav-item"><span class="nav-icon">&#128200;</span><span class="nav-label">Reports</span></div>
+            <div class="nav-item"><span class="nav-icon">&#9881;</span><span class="nav-label">Settings</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SECTION 6: INVENTORY -->
+<div class="section" id="s6">
+  <div class="section-title">6 — Inventory Management</div>
+  <p class="section-desc">Stock overview with low-stock alerts, product list, and quick-add button.</p>
+  <div class="screens-row">
+    <div class="screen-card">
+      <div class="screen-label">6a — Inventory list</div>
+      <div class="device">
+        <div class="device-notch"></div>
+        <div class="screen">
+          <div class="status-bar"><span>11:15</span><span>Inventory</span></div>
+          <div class="top-bar"><div class="title">Inventory</div><div class="btn-sm">+ Add</div></div>
+          <div class="search-bar"><span style="font-size:12px;color:#aaa">&#128269;</span><span>Search products...</span></div>
+          <div style="display:flex;gap:6px;padding:0 10px 8px;">
+            <div style="flex:1;background:#FCEBEB;border-radius:8px;padding:6px;text-align:center;"><div style="font-size:14px;font-weight:700;color:#A32D2D;">7</div><div style="font-size:8px;color:#A32D2D;">Low stock</div></div>
+            <div style="flex:1;background:#FAEEDA;border-radius:8px;padding:6px;text-align:center;"><div style="font-size:14px;font-weight:700;color:#633806;">3</div><div style="font-size:8px;color:#633806;">Reorder</div></div>
+            <div style="flex:1;background:#E1F5EE;border-radius:8px;padding:6px;text-align:center;"><div style="font-size:14px;font-weight:700;color:#085041;">142</div><div style="font-size:8px;color:#085041;">Total items</div></div>
+          </div>
+          <div style="padding:0 10px 4px;font-size:9px;font-weight:700;color:#A32D2D;">&#9888; Low Stock Alerts</div>
+          <div class="stock-row">
+            <div style="font-size:9px;font-weight:700;flex:1;">Bread Loaf 400g</div>
+            <div class="stock-bar-wrap"><div class="stock-bar" style="width:10%;background:#E24B4A;"></div></div>
+            <div style="font-size:9px;margin-left:4px;">5</div>
+            <div class="tag-low">Low</div>
+          </div>
+          <div class="stock-row">
+            <div style="font-size:9px;font-weight:700;flex:1;">Mineral Water 500ml</div>
+            <div class="stock-bar-wrap"><div class="stock-bar" style="width:25%;background:#EF9F27;"></div></div>
+            <div style="font-size:9px;margin-left:4px;">12</div>
+            <div class="tag-low">Low</div>
+          </div>
+          <div style="padding:4px 10px 4px;font-size:9px;font-weight:700;color:#555;">All Products</div>
+          <div class="stock-row">
+            <div style="font-size:9px;font-weight:700;flex:1;">Lays Classic 50g</div>
+            <div class="stock-bar-wrap"><div class="stock-bar" style="width:62%;background:#1D9E75;"></div></div>
+            <div style="font-size:9px;margin-left:4px;">62</div>
+            <div class="tag-ok">OK</div>
+          </div>
+          <div class="stock-row">
+            <div style="font-size:9px;font-weight:700;flex:1;">Fresh Apple</div>
+            <div class="stock-bar-wrap"><div class="stock-bar" style="width:100%;background:#1D9E75;"></div></div>
+            <div style="font-size:9px;margin-left:4px;">142</div>
+            <div class="tag-ok">OK</div>
+          </div>
+          <div class="bottom-nav">
+            <div class="nav-item"><span class="nav-icon">&#127968;</span><span class="nav-label">Home</span></div>
+            <div class="nav-item"><span class="nav-icon">&#128203;</span><span class="nav-label">Orders</span></div>
+            <div class="nav-item active"><span class="nav-icon" style="color:#534AB7;">&#128230;</span><span class="nav-label" style="color:#534AB7;">Inventory</span></div>
+            <div class="nav-item"><span class="nav-icon">&#128200;</span><span class="nav-label">Reports</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 7: ANALYTICS -->
+<div class="section" id="s7">
+  <div class="section-title">7 — Analytics &amp; Reports</div>
+  <p class="section-desc">Sales chart, top products, and per-counter performance summary.</p>
+  <div class="screens-row">
+    <div class="screen-card">
+      <div class="screen-label">7a — Sales analytics</div>
+      <div class="device">
+        <div class="device-notch"></div>
+        <div class="screen">
+          <div class="status-bar"><span>11:30</span><span>Manager</span></div>
+          <div class="top-bar"><div class="title">Analytics</div><div class="btn-sm">Export</div></div>
+          <div style="display:flex;gap:6px;padding:8px 10px 4px;">
+            <div style="flex:1;text-align:center;font-size:9px;font-weight:700;color:#fff;background:#534AB7;border-radius:8px;padding:4px;">Today</div>
+            <div style="flex:1;text-align:center;font-size:9px;color:#888;padding:4px;">Week</div>
+            <div style="flex:1;text-align:center;font-size:9px;color:#888;padding:4px;">Month</div>
+          </div>
+          <div style="padding:6px 10px 0;"><div style="font-size:8px;color:#888;">Total revenue</div><div style="font-size:22px;font-weight:700;color:#3C3489;">৳ 48,210</div><div style="font-size:8px;color:#1D9E75;">&#8679; 12% vs yesterday</div></div>
+          <div class="chart-bar-row" style="margin-top:8px;">
+            <div class="bar" style="height:30%"></div>
+            <div class="bar" style="height:50%"></div>
+            <div class="bar" style="height:40%"></div>
+            <div class="bar" style="height:70%"></div>
+            <div class="bar" style="height:55%"></div>
+            <div class="bar" style="height:85%"></div>
+            <div class="bar highlight" style="height:100%"></div>
+          </div>
+          <div class="chart-x"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Today</span></div>
+          <div style="padding:8px 10px 4px;font-size:9px;font-weight:700;color:#555;">Top Products Today</div>
+          <div style="padding:0 10px;">
+            <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #f0f0f0;"><span style="font-size:9px;">1. Fresh Apple</span><span style="font-size:9px;font-weight:700;color:#3C3489;">৳ 4,320</span></div>
+            <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #f0f0f0;"><span style="font-size:9px;">2. Milk 1L</span><span style="font-size:9px;font-weight:700;color:#3C3489;">৳ 3,910</span></div>
+            <div style="display:flex;justify-content:space-between;padding:5px 0;"><span style="font-size:9px;">3. Bread Loaf</span><span style="font-size:9px;font-weight:700;color:#3C3489;">৳ 3,540</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 8: RETURN -->
+<div class="section" id="s8">
+  <div class="section-title">8 — Customer Return Screen</div>
+  <p class="section-desc">Cashier or supervisor initiates return by finding the original order, selecting items, and choosing reason code.</p>
+  <div class="screens-row">
+    <div class="screen-card">
+      <div class="screen-label">8a — Return flow</div>
+      <div class="device">
+        <div class="device-notch"></div>
+        <div class="screen">
+          <div class="status-bar"><span>14:20</span><span>Counter 1</span></div>
+          <div class="top-bar"><div class="title">Process Return</div><div class="icon-btn" style="font-size:11px;color:#fff">✕</div></div>
+          <div style="padding:10px 10px 6px;">
+            <div style="font-size:9px;font-weight:700;color:#555;margin-bottom:4px;">Find original order</div>
+            <div style="display:flex;gap:6px;">
+              <div style="flex:1;background:#f4f4f8;border:1px solid #ddd;border-radius:8px;padding:8px 10px;font-size:9px;color:#888;">Enter order ID or scan receipt</div>
+              <div class="btn-sm" style="padding:8px 10px;white-space:nowrap;">Search</div>
+            </div>
+          </div>
+          <!-- found order -->
+          <div style="margin:0 10px 8px;background:#f8f8ff;border:1.5px solid #EEEDFE;border-radius:10px;padding:8px;">
+            <div style="font-size:8px;color:#888;">Order #TXN-00842 &nbsp;·&nbsp; Today 10:22 AM</div>
+            <div style="margin-top:6px;display:flex;flex-direction:column;gap:4px;">
+              <div style="display:flex;align-items:center;gap:6px;">
+                <input type="checkbox" checked style="accent-color:#534AB7;" readonly>
+                <span style="font-size:9px;flex:1;">Fresh Apple ×1</span>
+                <span style="font-size:9px;font-weight:700;color:#534AB7;">৳ 45.00</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <input type="checkbox" style="accent-color:#534AB7;" readonly>
+                <span style="font-size:9px;flex:1;">Milk 1L ×1</span>
+                <span style="font-size:9px;color:#888;">৳ 85.00</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <input type="checkbox" checked style="accent-color:#534AB7;" readonly>
+                <span style="font-size:9px;flex:1;">Lays Classic ×2</span>
+                <span style="font-size:9px;font-weight:700;color:#534AB7;">৳ 60.00</span>
+              </div>
+            </div>
+          </div>
+          <div style="padding:0 10px 6px;">
+            <div style="font-size:9px;font-weight:700;color:#555;margin-bottom:4px;">Return reason</div>
+            <div style="background:#f4f4f8;border-radius:8px;padding:8px 10px;font-size:9px;color:#222;display:flex;justify-content:space-between;align-items:center;">Damaged / defective <span style="color:#888;">&#8964;</span></div>
+          </div>
+          <div style="margin:0 10px;background:#FAEEDA;border-radius:8px;padding:6px 10px;font-size:8px;color:#633806;margin-bottom:8px;">&#9888; This return requires supervisor approval (৳ 105.00)</div>
+          <div style="display:flex;gap:6px;padding:0 10px 10px;">
+            <div style="flex:1;text-align:center;font-size:10px;padding:8px;border:1.5px solid #ccc;border-radius:8px;color:#555;">Cancel</div>
+            <div style="flex:2;text-align:center;font-size:10px;padding:8px;background:#A32D2D;color:#fff;border-radius:8px;font-weight:700;">Process Return ›</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>Smart POS — UI/UX Wireframe Sketches &nbsp;|&nbsp; Version 1.0 &nbsp;|&nbsp; March 2026 &nbsp;|&nbsp; Design Reference</footer>
+</body>
+</html>

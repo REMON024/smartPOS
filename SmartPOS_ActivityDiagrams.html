@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart POS — Activity Diagrams</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: #f4f6f8; color: #222; }
+  .cover { background: linear-gradient(135deg,#0F6E56,#1D9E75); color:#fff; padding:60px 40px; text-align:center; }
+  .cover h1 { font-size:32px; margin-bottom:8px; }
+  .cover p { font-size:16px; opacity:.85; margin-top:6px; }
+  .cover .meta { margin-top:24px; font-size:13px; opacity:.7; }
+  nav { display:flex; gap:10px; flex-wrap:wrap; padding:20px 32px; background:#fff; border-bottom:2px solid #1D9E75; position:sticky; top:0; z-index:100; }
+  nav a { font-size:13px; padding:6px 14px; border-radius:20px; background:#E1F5EE; color:#0F6E56; text-decoration:none; font-weight:600; transition:background .2s; }
+  nav a:hover { background:#1D9E75; color:#fff; }
+  .section { max-width:960px; margin:40px auto; padding:0 24px; }
+  .section h2 { font-size:22px; color:#0F6E56; margin-bottom:6px; border-left:5px solid #1D9E75; padding-left:14px; }
+  .section .desc { font-size:13px; color:#555; margin-bottom:24px; padding-left:19px; }
+  .diagram-wrap { background:#fff; border-radius:12px; border:1px solid #d0ede5; padding:32px 24px; overflow-x:auto; }
+  svg text { font-family: Arial, sans-serif; }
+  .start { fill:#085041; }
+  .end-circle { fill:#085041; stroke:#fff; stroke-width:3; }
+  .action { fill:#E1F5EE; stroke:#1D9E75; stroke-width:1.5; rx:8; }
+  .action-ai { fill:#EEEDFE; stroke:#534AB7; stroke-width:1.5; }
+  .decision { fill:#FAEEDA; stroke:#BA7517; stroke-width:1.5; }
+  .sync { fill:#5DCAA5; stroke:#0F6E56; stroke-width:1.5; }
+  .alert { fill:#FCEBEB; stroke:#A32D2D; stroke-width:1.5; }
+  .label-action { fill:#085041; font-size:12px; font-weight:600; }
+  .label-ai { fill:#3C3489; font-size:12px; font-weight:600; }
+  .label-dec { fill:#633806; font-size:12px; font-weight:600; }
+  .label-sync { fill:#04342C; font-size:12px; font-weight:600; }
+  .label-alert { fill:#791F1F; font-size:12px; font-weight:600; }
+  .label-sub { fill:#555; font-size:10px; }
+  .arrow { stroke:#444; stroke-width:1.5; fill:none; marker-end:url(#arr); }
+  .arrow-dec { stroke:#BA7517; stroke-width:1.5; fill:none; marker-end:url(#arr-amber); }
+  .edge-label { fill:#555; font-size:11px; font-style:italic; }
+  .legend { display:flex; gap:16px; flex-wrap:wrap; margin-top:18px; font-size:12px; }
+  .legend-item { display:flex; align-items:center; gap:6px; }
+  .legend-dot { width:14px; height:14px; border-radius:3px; }
+  footer { text-align:center; padding:32px; font-size:12px; color:#888; }
+  @media print {
+    nav { display:none; }
+    .section { page-break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>Smart POS System</h1>
+  <p>Activity Diagrams — Full System Flows</p>
+  <div class="meta">Version 1.0 &nbsp;|&nbsp; March 2026 &nbsp;|&nbsp; Software Design Documentation</div>
+</div>
+
+<nav>
+  <a href="#ad1">AD-1: AI Product Add</a>
+  <a href="#ad2">AD-2: Checkout</a>
+  <a href="#ad3">AD-3: Inventory Sync</a>
+  <a href="#ad4">AD-4: Return</a>
+  <a href="#ad5">AD-5: Low Stock Alert</a>
+  <a href="#ad6">AD-6: Discount Engine</a>
+</nav>
+
+<!-- SHARED DEFS -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#444" stroke-width="1.5" stroke-linecap="round"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#BA7517" stroke-width="1.5" stroke-linecap="round"/>
+    </marker>
+  </defs>
+</svg>
+
+<!-- AD-1: AI PRODUCT CAPTURE -->
+<div class="section" id="ad1">
+  <h2>AD-1 — Smart Product Add via AI Image Capture</h2>
+  <p class="desc">Actors: Inventory Staff, AI Vision Model, Inventory Service. Covers all input paths (camera, barcode, manual, CSV) through AI extraction, review, and sync.</p>
+  <div class="diagram-wrap">
+    <svg width="860" height="880" viewBox="0 0 860 880">
+      <defs><marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#444" stroke-width="1.5" stroke-linecap="round"/></marker>
+      <marker id="a1b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#BA7517" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+
+      <!-- swimlane dividers -->
+      <rect x="0" y="60" width="215" height="800" fill="#f9fffe" stroke="#d0ede5" stroke-width="1"/>
+      <rect x="215" y="60" width="215" height="800" fill="#f5f5ff" stroke="#d0ede5" stroke-width="1"/>
+      <rect x="430" y="60" width="215" height="800" fill="#fffdf4" stroke="#d0ede5" stroke-width="1"/>
+      <rect x="645" y="60" width="215" height="800" fill="#f0faf5" stroke="#d0ede5" stroke-width="1"/>
+      <text x="107" y="40" text-anchor="middle" font-size="12" fill="#0F6E56" font-weight="700">Staff / Input</text>
+      <text x="322" y="40" text-anchor="middle" font-size="12" fill="#3C3489" font-weight="700">AI Engine</text>
+      <text x="537" y="40" text-anchor="middle" font-size="12" fill="#633806" font-weight="700">Review &amp; Decision</text>
+      <text x="752" y="40" text-anchor="middle" font-size="12" fill="#085041" font-weight="700">System / Sync</text>
+
+      <!-- START -->
+      <circle cx="107" cy="95" r="14" fill="#085041"/>
+      <line x1="107" y1="109" x2="107" y2="139" stroke="#444" stroke-width="1.5" marker-end="url(#a1)"/>
+
+      <!-- Choose input -->
+      <rect x="20" y="143" width="175" height="44" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+      <text x="107" y="162" text-anchor="middle" font-size="12" fill="#085041" font-weight="600">Choose input method</text>
+      <text x="107" y="177" text-anchor="middle" font-size="10" fill="#555">Camera / Barcode / Manual / CSV</text>
+
+      <!-- branch left: camera -->
+      <line x1="20" y1="165" x2="0" y2="165" stroke="#444" stroke-width="1" stroke-dasharray="4 3"/>
+      <!-- 4 arrows down from input row to next actions -->
+      <!-- camera path -->
+      <line x1="60" y1="187" x2="60" y2="217" stroke="#444" stroke-width="1.5" marker-end="url(#a1)"/>
+      <rect x="10" y="221" width="100" height="44" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+      <text x="60" y="240" text-anchor="middle" font-size="11" fill="#085041" font-weight="600">Open camera</text>
+      <text x="60" y="254" text-anchor="middle" font-size="10" fill="#555">Capture photo</text>
+
+      <!-- barcode path -->
+      <line x1="155" y1="187" x2="155" y2="217" stroke="#444" stroke-width="1.5" marker-end="url(#a1)"/>
+      <rect x="110" y="221" width="100" height="44" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+      <text x="160" y="240" text-anchor="middle" font-size="11" fill="#085041" font-weight="600">Scan barcode</text>
+      <text x="160" y="254" text-anchor="middle" font-size="10" fill="#555">Camera / scanner</text>
+
+      <!-- manual path -->
+      <line x1="60" y1="187" x2="60" y2="187" stroke="none"/>
+      <rect x="10" y="300" width="100" height="44" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+      <text x="60" y="319" text-anchor="middle" font-size="11" fill="#085041" font-weight="600">Manual form</text>
+      <text x="60" y="333" text-anchor="middle" font-size="10" fill="#555">Type all fields</text>
+
+      <!-- CSV path -->
+      <rect x="110" y="300" width="100" height="44" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+      <text x="160" y="319" text-anchor="middle" font-size="11" fill="#085041" font-weight="600">Upload CSV</text>
+      <text x="160" y="333" text-anchor="middle" font-size="10" fill="#555">Validate rows</text>
+
+      <!-- arrows to AI box -->
+      <line x1="60" y1="265" x2="280" y2="390" stroke="#444" stroke-width="1" stroke-dasharray="3 3" marker-end="url(#a1)"/>
+      <line x1="160" y1="265" x2="290" y2="390" stroke="#444" stroke-width="1" stroke-dasharray="3 3" marker-end="url(#a1)"/>
+      <line x1="60" y1="344" x2="430" y2="450" stroke="#444" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="160" y1="344" x2="432" y2="450" stroke="#444" stroke-width="1" stroke-dasharray="3 3"/>
+
+      <!-- AI BOX -->
+      <rect x="225" y="395" width="175" height="55" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.5"/>
+      <text x="312" y="417" text-anchor="middle" font-size="12" fill="#3C3489" font-weight="600">AI Vision Model</text>
+      <text x="312" y="432" text-anchor="middle" font-size="10" fill="#534AB7">Extract fields from image</text>
+      <text x="312" y="444" text-anchor="middle" font-size="10" fill="#534AB7">Name, price, SKU, category…</text>
+
+      <!-- Barcode DB lookup -->
+      <rect x="225" y="475" width="175" height="44" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.5"/>
+      <text x="312" y="494" text-anchor="middle" font-size="12" fill="#3C3489" font-weight="600">Barcode DB Lookup</text>
+      <text x="312" y="508" text-anchor="middle" font-size="10" fill="#534AB7">Open Food Facts / GS1</text>
+      <line x1="312" y1="450" x2="312" y2="473" stroke="#444" stroke-width="1.5" marker-end="url(#a1)"/>
+
+      <!-- confidence check decision -->
+      <line x1="312" y1="519" x2="312" y2="549" stroke="#444" stroke-width="1.5" marker-end="url(#a1)"/>
+      <polygon points="430,565 537,549 644,565 537,581" fill="#FAEEDA" stroke="#BA7517" stroke-width="1.5"/>
+      <text x="537" y="562" text-anchor="middle" font-size="11" fill="#633806" font-weight="600">Confidence &gt; 70%?</text>
+      <line x1="312" y1="565" x2="430" y2="565" stroke="#BA7517" stroke-width="1.5" marker-end="url(#a1b)"/>
+
+      <!-- yes path: review form -->
+      <line x1="644" y1="565" x2="700" y2="565" stroke="#BA7517" stroke-width="1" marker-end="url(#a1b)"/>
+      <text x="648" y="559" font-size="10" fill="#BA7517">Yes</text>
+      <rect x="700" y="543" width="145" height="44" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+      <text x="772" y="562" text-anchor="middle" font-size="12" fill="#085041" font-weight="600">Pre-filled review</text>
+      <text x="772" y="576" text-anchor="middle" font-size="10" fill="#555">Staff verifies fields</text>
+
+      <!-- no path: flag for manual -->
+      <line x1="537" y1="581" x2="537" y2="611" stroke="#BA7517" stroke-width="1.5" marker-end="url(#a1b)"/>
+      <text x="545" y="600" font-size="10" fill="#BA7517">No</text>
+      <rect x="450" y="615" width="175" height="44" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.5"/>
+      <text x="537" y="634" text-anchor="middle" font-size="12" fill="#791F1F" font-weight="600">Flag low-confidence</text>
+      <text x="537" y="648" text-anchor="middle" font-size="10" fill="#A32D2D">Highlight fields for staff</text>
+      <line x1="625" y1="637" x2="700" y2="587" stroke="#444" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#a1)"/>
+
+      <!-- approve / edit decision -->
+      <line x1="772" y1="587" x2="772" y2="617" stroke="#444" stroke-width="1.5" marker-end="url(#a1)"/>
+      <polygon points="700,633 772,617 844,633 772,649" fill="#FAEEDA" stroke="#BA7517" stroke-width="1.5"/>
+      <text x="772" y="635" text-anchor="middle" font-size="11" fill="#633806" font-weight="600">Approved?</text>
+
+      <!-- yes: save -->
+      <line x1="772" y1="649" x2="772" y2="679" stroke="#444" stroke-width="1.5" marker-end="url(#a1)"/>
+      <text x="780" y="668" font-size="10" fill="#BA7517">Yes</text>
+      <rect x="700" y="683" width="145" height="44" rx="8" fill="#5DCAA5" stroke="#0F6E56" stroke-width="1.5"/>
+      <text x="772" y="702" text-anchor="middle" font-size="12" fill="#04342C" font-weight="600">Save to catalog</text>
+      <text x="772" y="716" text-anchor="middle" font-size="10" fill="#085041">Product created</text>
+
+      <!-- no: edit fields -->
+      <line x1="700" y1="633" x2="645" y2="633" stroke="#BA7517" stroke-width="1.5" marker-end="url(#a1b)"/>
+      <text x="650" y="628" font-size="10" fill="#BA7517">Edit</text>
+      <rect x="450" y="611" width="0" height="0"/>
+      <!-- loop back arrow -->
+      <path d="M645 633 Q600 680 660 700 Q700 715 700 690" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#a1)"/>
+
+      <!-- broadcast sync -->
+      <line x1="772" y1="727" x2="772" y2="757" stroke="#444" stroke-width="1.5" marker-end="url(#a1)"/>
+      <rect x="700" y="761" width="145" height="44" rx="8" fill="#5DCAA5" stroke="#0F6E56" stroke-width="1.5"/>
+      <text x="772" y="780" text-anchor="middle" font-size="12" fill="#04342C" font-weight="600">Broadcast to all</text>
+      <text x="772" y="794" text-anchor="middle" font-size="10" fill="#085041">counters via WebSocket</text>
+
+      <!-- END -->
+      <line x1="772" y1="805" x2="772" y2="835" stroke="#444" stroke-width="1.5" marker-end="url(#a1)"/>
+      <circle cx="772" cy="849" r="12" fill="#085041"/>
+      <circle cx="772" cy="849" r="7" fill="#fff"/>
+    </svg>
+  </div>
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#E1F5EE;border:1.5px solid #1D9E75"></div> Staff action</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#EEEDFE;border:1.5px solid #534AB7"></div> AI / System</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#FAEEDA;border:1.5px solid #BA7517"></div> Decision</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#5DCAA5;border:1.5px solid #0F6E56"></div> Sync / Save</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#FCEBEB;border:1.5px solid #A32D2D"></div> Alert / Flag</div>
+  </div>
+</div>
+
+<!-- AD-2: CHECKOUT -->
+<div class="section" id="ad2">
+  <h2>AD-2 — Checkout &amp; Payment Process</h2>
+  <p class="desc">Actors: Cashier, Payment Gateway, Inventory Service. Covers cart building, discount application, payment, and receipt.</p>
+  <div class="diagram-wrap">
+    <svg width="700" height="800" viewBox="0 0 700 800">
+      <defs><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#444" stroke-width="1.5" stroke-linecap="round"/></marker>
+      <marker id="a2b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#BA7517" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+
+      <circle cx="350" cy="35" r="14" fill="#085041"/>
+      <!-- steps top-down -->
+      <line x1="350" y1="49" x2="350" y2="79" stroke="#444" stroke-width="1.5" marker-end="url(#a2)"/>
+      <rect x="230" y="83" width="240" height="44" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+      <text x="350" y="102" text-anchor="middle" font-size="12" fill="#085041" font-weight="600">Cashier opens checkout screen</text>
+      <text x="350" y="116" text-anchor="middle" font-size="10" fill="#555">Counter assigned, session active</text>
+      <line x1="350" y1="127" x2="350" y2="157" stroke="#444" stroke-width="1.5" marker-end="url(#a2)"/>
+
+      <rect x="230" y="161" width="240" height="44" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+      <text x="350" y="180" text-anchor="middle" font-size="12" fill="#085041" font-weight="600">Scan / search product</text>
+      <text x="350" y="194" text-anchor="middle" font-size="10" fill="#555">Barcode or product name</text>
+      <line x1="350" y1="205" x2="350" y2="235" stroke="#444" stroke-width="1.5" marker-end="url(#a2)"/>
+
+      <!-- in stock decision -->
+      <polygon points="250,251 350,235 450,251 350,267" fill="#FAEEDA" stroke="#BA7517" stroke-width="1.5"/>
+      <text x="350" y="253" text-anchor="middle" font-size="11" fill="#633806" font-weight="600">In stock?</text>
+      <!-- no -->
+      <line x1="450" y1="251" x2="550" y2="251" stroke="#BA7517" stroke-width="1.5" marker-end="url(#a2b)"/>
+      <text x="460" y="245" font-size="10" fill="#BA7517">No</text>
+      <rect x="555" y="229" width="120" height="44" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.5"/>
+      <text x="615" y="248" text-anchor="middle" font-size="11" fill="#791F1F" font-weight="600">Show out-of-stock</text>
+      <text x="615" y="262" text-anchor="middle" font-size="10" fill="#A32D2D">Skip item</text>
+      <!-- yes -->
+      <line x1="350" y1="267" x2="350" y2="297" stroke="#444" stroke-width="1.5" marker-end="url(#a2)"/>
+      <text x="358" y="285" font-size="10" fill="#BA7517">Yes</text>
+
+      <rect x="230" y="301" width="240" height="44" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+      <text x="350" y="320" text-anchor="middle" font-size="12" fill="#085041" font-weight="600">Add to cart</text>
+      <text x="350" y="334" text-anchor="middle" font-size="10" fill="#555">Qty, price, auto-discount applied</text>
+      <line x1="350" y1="345" x2="350" y2="375" stroke="#444" stroke-width="1.5" marker-end="url(#a2)"/>
+
+      <!-- more items decision -->
+      <polygon points="250,391 350,375 450,391 350,407" fill="#FAEEDA" stroke="#BA7517" stroke-width="1.5"/>
+      <text x="350" y="393" text-anchor="middle" font-size="11" fill="#633806" font-weight="600">More items?</text>
+      <line x1="250" y1="391" x2="170" y2="391" stroke="#BA7517" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#a2b)"/>
+      <path d="M170 391 Q140 391 140 180 Q140 161 230 161" fill="none" stroke="#BA7517" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#a2b)"/>
+      <text x="155" y="385" font-size="10" fill="#BA7517">Yes</text>
+
+      <line x1="350" y1="407" x2="350" y2="437" stroke="#444" stroke-width="1.5" marker-end="url(#a2)"/>
+      <text x="358" y="425" font-size="10" fill="#BA7517">No</text>
+
+      <rect x="230" y="441" width="240" height="44" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.5"/>
+      <text x="350" y="460" text-anchor="middle" font-size="12" fill="#3C3489" font-weight="600">Apply promotions / coupons</text>
+      <text x="350" y="474" text-anchor="middle" font-size="10" fill="#534AB7">Discount engine calculates total</text>
+      <line x1="350" y1="485" x2="350" y2="515" stroke="#444" stroke-width="1.5" marker-end="url(#a2)"/>
+
+      <rect x="230" y="519" width="240" height="44" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+      <text x="350" y="538" text-anchor="middle" font-size="12" fill="#085041" font-weight="600">Select payment method</text>
+      <text x="350" y="552" text-anchor="middle" font-size="10" fill="#555">Cash / Card / QR / Wallet</text>
+      <line x1="350" y1="563" x2="350" y2="593" stroke="#444" stroke-width="1.5" marker-end="url(#a2)"/>
+
+      <rect x="230" y="597" width="240" height="44" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.5"/>
+      <text x="350" y="616" text-anchor="middle" font-size="12" fill="#3C3489" font-weight="600">Process payment</text>
+      <text x="350" y="630" text-anchor="middle" font-size="10" fill="#534AB7">Gateway auth &amp; confirmation</text>
+      <line x1="350" y1="641" x2="350" y2="671" stroke="#444" stroke-width="1.5" marker-end="url(#a2)"/>
+
+      <!-- payment success decision -->
+      <polygon points="250,687 350,671 450,687 350,703" fill="#FAEEDA" stroke="#BA7517" stroke-width="1.5"/>
+      <text x="350" y="689" text-anchor="middle" font-size="11" fill="#633806" font-weight="600">Payment success?</text>
+      <!-- no -->
+      <line x1="450" y1="687" x2="550" y2="687" stroke="#BA7517" stroke-width="1.5" marker-end="url(#a2b)"/>
+      <text x="455" y="681" font-size="10" fill="#BA7517">No</text>
+      <rect x="555" y="665" width="120" height="44" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.5"/>
+      <text x="615" y="684" text-anchor="middle" font-size="11" fill="#791F1F" font-weight="600">Show error</text>
+      <text x="615" y="698" text-anchor="middle" font-size="10" fill="#A32D2D">Retry payment</text>
+      <!-- yes -->
+      <line x1="350" y1="703" x2="350" y2="733" stroke="#444" stroke-width="1.5" marker-end="url(#a2)"/>
+      <text x="358" y="721" font-size="10" fill="#BA7517">Yes</text>
+
+      <rect x="230" y="737" width="240" height="44" rx="8" fill="#5DCAA5" stroke="#0F6E56" stroke-width="1.5"/>
+      <text x="350" y="756" text-anchor="middle" font-size="12" fill="#04342C" font-weight="600">Generate receipt + deduct stock</text>
+      <text x="350" y="770" text-anchor="middle" font-size="10" fill="#085041">Print / SMS / Email</text>
+
+      <line x1="350" y1="781" x2="350" y2="791" stroke="#444" stroke-width="1.5"/>
+      <circle cx="350" cy="793" r="0"/>
+      <!-- END -->
+      <circle cx="350" cy="800" r="10" fill="#085041"/>
+      <circle cx="350" cy="800" r="5" fill="#fff"/>
+    </svg>
+  </div>
+</div>
+
+<!-- AD-3: INVENTORY SYNC -->
+<div class="section" id="ad3">
+  <h2>AD-3 — Real-Time Inventory Sync Across Counters</h2>
+  <p class="desc">Triggered after any stock change (sale, return, adjustment, new product). Shows WebSocket broadcast to all connected checkout counters.</p>
+  <div class="diagram-wrap">
+    <svg width="700" height="500" viewBox="0 0 700 500">
+      <defs><marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#444" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+
+      <circle cx="350" cy="35" r="14" fill="#085041"/>
+      <line x1="350" y1="49" x2="350" y2="79" stroke="#444" stroke-width="1.5" marker-end="url(#a3)"/>
+      <rect x="210" y="83" width="280" height="44" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+      <text x="350" y="102" text-anchor="middle" font-size="12" fill="#085041" font-weight="600">Stock change event triggered</text>
+      <text x="350" y="116" text-anchor="middle" font-size="10" fill="#555">Sale / Return / Adjustment / New product</text>
+      <line x1="350" y1="127" x2="350" y2="157" stroke="#444" stroke-width="1.5" marker-end="url(#a3)"/>
+
+      <rect x="210" y="161" width="280" height="44" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.5"/>
+      <text x="350" y="180" text-anchor="middle" font-size="12" fill="#3C3489" font-weight="600">Inventory service updates DB</text>
+      <text x="350" y="194" text-anchor="middle" font-size="10" fill="#534AB7">New stock level committed</text>
+      <line x1="350" y1="205" x2="350" y2="235" stroke="#444" stroke-width="1.5" marker-end="url(#a3)"/>
+
+      <rect x="210" y="239" width="280" height="44" rx="8" fill="#5DCAA5" stroke="#0F6E56" stroke-width="1.5"/>
+      <text x="350" y="258" text-anchor="middle" font-size="12" fill="#04342C" font-weight="600">WebSocket broadcast</text>
+      <text x="350" y="272" text-anchor="middle" font-size="10" fill="#085041">Push update to all connected counters</text>
+      <line x1="350" y1="283" x2="350" y2="313" stroke="#444" stroke-width="1.5" marker-end="url(#a3)"/>
+
+      <!-- fan out to counters -->
+      <line x1="350" y1="313" x2="100" y2="353" stroke="#444" stroke-width="1" marker-end="url(#a3)"/>
+      <line x1="350" y1="313" x2="230" y2="353" stroke="#444" stroke-width="1" marker-end="url(#a3)"/>
+      <line x1="350" y1="313" x2="360" y2="353" stroke="#444" stroke-width="1" marker-end="url(#a3)"/>
+      <line x1="350" y1="313" x2="490" y2="353" stroke="#444" stroke-width="1" marker-end="url(#a3)"/>
+      <line x1="350" y1="313" x2="620" y2="353" stroke="#444" stroke-width="1" marker-end="url(#a3)"/>
+
+      <rect x="30" y="357" width="140" height="44" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+      <text x="100" y="376" text-anchor="middle" font-size="11" fill="#085041" font-weight="600">Counter 1 updated</text>
+      <text x="100" y="390" text-anchor="middle" font-size="10" fill="#555">UI refreshes</text>
+
+      <rect x="155" y="357" width="140" height="44" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+      <text x="225" y="376" text-anchor="middle" font-size="11" fill="#085041" font-weight="600">Counter 2 updated</text>
+      <text x="225" y="390" text-anchor="middle" font-size="10" fill="#555">UI refreshes</text>
+
+      <rect x="280" y="357" width="140" height="44" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+      <text x="350" y="376" text-anchor="middle" font-size="11" fill="#085041" font-weight="600">Counter 3 updated</text>
+      <text x="350" y="390" text-anchor="middle" font-size="10" fill="#555">UI refreshes</text>
+
+      <rect x="410" y="357" width="140" height="44" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+      <text x="480" y="376" text-anchor="middle" font-size="11" fill="#085041" font-weight="600">Counter 4 updated</text>
+      <text x="480" y="390" text-anchor="middle" font-size="10" fill="#555">UI refreshes</text>
+
+      <rect x="537" y="357" width="140" height="44" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+      <text x="607" y="376" text-anchor="middle" font-size="11" fill="#085041" font-weight="600">Counter N updated</text>
+      <text x="607" y="390" text-anchor="middle" font-size="10" fill="#555">UI refreshes</text>
+
+      <line x1="350" y1="401" x2="350" y2="431" stroke="#444" stroke-width="1.5" marker-end="url(#a3)"/>
+      <rect x="210" y="435" width="280" height="44" rx="8" fill="#5DCAA5" stroke="#0F6E56" stroke-width="1.5"/>
+      <text x="350" y="454" text-anchor="middle" font-size="12" fill="#04342C" font-weight="600">Admin dashboard refreshes</text>
+      <text x="350" y="468" text-anchor="middle" font-size="10" fill="#085041">Live counter monitoring updated</text>
+
+      <line x1="350" y1="479" x2="350" y2="493" stroke="#444" stroke-width="1.5"/>
+      <circle cx="350" cy="493" r="8" fill="#085041"/>
+      <circle cx="350" cy="493" r="4" fill="#fff"/>
+    </svg>
+  </div>
+</div>
+
+<!-- AD-4: RETURN -->
+<div class="section" id="ad4">
+  <h2>AD-4 — Customer Return &amp; Refund</h2>
+  <p class="desc">Actors: Cashier, Supervisor (for approval), Inventory Service, Payment Gateway. Covers the full return, approval gate, stock restore, and refund.</p>
+  <div class="diagram-wrap">
+    <svg width="700" height="680" viewBox="0 0 700 680">
+      <defs><marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#444" stroke-width="1.5" stroke-linecap="round"/></marker>
+      <marker id="a4b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#BA7517" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+
+      <circle cx="350" cy="35" r="14" fill="#085041"/>
+      <line x1="350" y1="49" x2="350" y2="79" stroke="#444" stroke-width="1.5" marker-end="url(#a4)"/>
+      <rect x="210" y="83" width="280" height="44" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+      <text x="350" y="102" text-anchor="middle" font-size="12" fill="#085041" font-weight="600">Customer requests return</text>
+      <text x="350" y="116" text-anchor="middle" font-size="10" fill="#555">Cashier opens return screen</text>
+      <line x1="350" y1="127" x2="350" y2="157" stroke="#444" stroke-width="1.5" marker-end="url(#a4)"/>
+
+      <rect x="210" y="161" width="280" height="44" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+      <text x="350" y="180" text-anchor="middle" font-size="12" fill="#085041" font-weight="600">Scan receipt / enter order ID</text>
+      <text x="350" y="194" text-anchor="middle" font-size="10" fill="#555">Original order fetched</text>
+      <line x1="350" y1="205" x2="350" y2="235" stroke="#444" stroke-width="1.5" marker-end="url(#a4)"/>
+
+      <rect x="210" y="239" width="280" height="44" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+      <text x="350" y="258" text-anchor="middle" font-size="12" fill="#085041" font-weight="600">Select items to return</text>
+      <text x="350" y="272" text-anchor="middle" font-size="10" fill="#555">Choose reason code</text>
+      <line x1="350" y1="283" x2="350" y2="313" stroke="#444" stroke-width="1.5" marker-end="url(#a4)"/>
+
+      <!-- approval required decision -->
+      <polygon points="250,329 350,313 450,329 350,345" fill="#FAEEDA" stroke="#BA7517" stroke-width="1.5"/>
+      <text x="350" y="331" text-anchor="middle" font-size="11" fill="#633806" font-weight="600">Approval required?</text>
+      <!-- yes -->
+      <line x1="450" y1="329" x2="560" y2="329" stroke="#BA7517" stroke-width="1.5" marker-end="url(#a4b)"/>
+      <text x="460" y="323" font-size="10" fill="#BA7517">Yes</text>
+      <rect x="565" y="307" width="110" height="44" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="1.5"/>
+      <text x="620" y="326" text-anchor="middle" font-size="11" fill="#633806" font-weight="600">Supervisor pin</text>
+      <text x="620" y="340" text-anchor="middle" font-size="10" fill="#855">required</text>
+
+      <!-- supervisor approved? -->
+      <line x1="620" y1="351" x2="620" y2="381" stroke="#BA7517" stroke-width="1.5" marker-end="url(#a4b)"/>
+      <polygon points="560,397 620,381 680,397 620,413" fill="#FAEEDA" stroke="#BA7517" stroke-width="1.5"/>
+      <text x="620" y="399" text-anchor="middle" font-size="11" fill="#633806" font-weight="600">Approved?</text>
+      <!-- no: reject -->
+      <line x1="680" y1="397" x2="695" y2="397" stroke="#BA7517" stroke-width="1" marker-end="url(#a4b)"/>
+      <line x1="560" y1="397" x2="545" y2="397" stroke="#BA7517" stroke-width="1" marker-end="url(#a4b)"/>
+      <rect x="480" y="375" width="65" height="44" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.5"/>
+      <text x="512" y="394" text-anchor="middle" font-size="11" fill="#791F1F" font-weight="600">Rejected</text>
+      <text x="512" y="408" text-anchor="middle" font-size="10" fill="#A32D2D">Return denied</text>
+
+      <!-- yes: join main flow -->
+      <line x1="620" y1="413" x2="620" y2="443" stroke="#444" stroke-width="1" marker-end="url(#a4)"/>
+      <line x1="620" y1="455" x2="490" y2="455" stroke="#444" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#a4)"/>
+
+      <!-- no approval needed path -->
+      <line x1="350" y1="345" x2="350" y2="441" stroke="#444" stroke-width="1.5" marker-end="url(#a4)"/>
+      <text x="358" y="395" font-size="10" fill="#BA7517">No</text>
+
+      <rect x="210" y="445" width="280" height="44" rx="8" fill="#5DCAA5" stroke="#0F6E56" stroke-width="1.5"/>
+      <text x="350" y="464" text-anchor="middle" font-size="12" fill="#04342C" font-weight="600">Restore stock</text>
+      <text x="350" y="478" text-anchor="middle" font-size="10" fill="#085041">Qty returned to inventory + sync</text>
+      <line x1="350" y1="489" x2="350" y2="519" stroke="#444" stroke-width="1.5" marker-end="url(#a4)"/>
+
+      <rect x="210" y="523" width="280" height="44" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.5"/>
+      <text x="350" y="542" text-anchor="middle" font-size="12" fill="#3C3489" font-weight="600">Process refund</text>
+      <text x="350" y="556" text-anchor="middle" font-size="10" fill="#534AB7">Original method or store credit</text>
+      <line x1="350" y1="567" x2="350" y2="597" stroke="#444" stroke-width="1.5" marker-end="url(#a4)"/>
+
+      <rect x="210" y="601" width="280" height="44" rx="8" fill="#5DCAA5" stroke="#0F6E56" stroke-width="1.5"/>
+      <text x="350" y="620" text-anchor="middle" font-size="12" fill="#04342C" font-weight="600">Return receipt generated</text>
+      <text x="350" y="634" text-anchor="middle" font-size="10" fill="#085041">Log entry created</text>
+
+      <line x1="350" y1="645" x2="350" y2="665" stroke="#444" stroke-width="1.5"/>
+      <circle cx="350" cy="668" r="8" fill="#085041"/>
+      <circle cx="350" cy="668" r="4" fill="#fff"/>
+    </svg>
+  </div>
+</div>
+
+<!-- AD-5: LOW STOCK ALERT -->
+<div class="section" id="ad5">
+  <h2>AD-5 — Low Stock Alert &amp; Reorder Flow</h2>
+  <p class="desc">Triggered automatically when stock falls below the product reorder threshold. Manager is notified and creates a purchase order.</p>
+  <div class="diagram-wrap">
+    <svg width="700" height="540" viewBox="0 0 700 540">
+      <defs><marker id="a5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#444" stroke-width="1.5" stroke-linecap="round"/></marker>
+      <marker id="a5b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#BA7517" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+
+      <circle cx="350" cy="35" r="14" fill="#085041"/>
+      <line x1="350" y1="49" x2="350" y2="79" stroke="#444" stroke-width="1.5" marker-end="url(#a5)"/>
+      <rect x="210" y="83" width="280" height="44" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.5"/>
+      <text x="350" y="102" text-anchor="middle" font-size="12" fill="#3C3489" font-weight="600">Inventory service checks stock level</text>
+      <text x="350" y="116" text-anchor="middle" font-size="10" fill="#534AB7">After every sale or adjustment</text>
+      <line x1="350" y1="127" x2="350" y2="157" stroke="#444" stroke-width="1.5" marker-end="url(#a5)"/>
+
+      <polygon points="250,173 350,157 450,173 350,189" fill="#FAEEDA" stroke="#BA7517" stroke-width="1.5"/>
+      <text x="350" y="175" text-anchor="middle" font-size="11" fill="#633806" font-weight="600">Below reorder threshold?</text>
+
+      <line x1="250" y1="173" x2="120" y2="173" stroke="#BA7517" stroke-width="1" marker-end="url(#a5b)"/>
+      <text x="158" y="167" font-size="10" fill="#BA7517">No</text>
+      <rect x="30" y="151" width="90" height="44" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+      <text x="75" y="170" text-anchor="middle" font-size="11" fill="#085041" font-weight="600">No action</text>
+      <text x="75" y="184" text-anchor="middle" font-size="10" fill="#555">Stock OK</text>
+
+      <line x1="350" y1="189" x2="350" y2="219" stroke="#444" stroke-width="1.5" marker-end="url(#a5)"/>
+      <text x="358" y="207" font-size="10" fill="#BA7517">Yes</text>
+
+      <rect x="210" y="223" width="280" height="44" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.5"/>
+      <text x="350" y="242" text-anchor="middle" font-size="12" fill="#791F1F" font-weight="600">Send push notification</text>
+      <text x="350" y="256" text-anchor="middle" font-size="10" fill="#A32D2D">Alert manager: product name + qty left</text>
+      <line x1="350" y1="267" x2="350" y2="297" stroke="#444" stroke-width="1.5" marker-end="url(#a5)"/>
+
+      <rect x="210" y="301" width="280" height="44" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+      <text x="350" y="320" text-anchor="middle" font-size="12" fill="#085041" font-weight="600">Manager reviews alert</text>
+      <text x="350" y="334" text-anchor="middle" font-size="10" fill="#555">Opens admin dashboard</text>
+      <line x1="350" y1="345" x2="350" y2="375" stroke="#444" stroke-width="1.5" marker-end="url(#a5)"/>
+
+      <polygon points="250,391 350,375 450,391 350,407" fill="#FAEEDA" stroke="#BA7517" stroke-width="1.5"/>
+      <text x="350" y="393" text-anchor="middle" font-size="11" fill="#633806" font-weight="600">Create purchase order?</text>
+
+      <line x1="450" y1="391" x2="560" y2="391" stroke="#BA7517" stroke-width="1" marker-end="url(#a5b)"/>
+      <text x="460" y="385" font-size="10" fill="#BA7517">No</text>
+      <rect x="565" y="369" width="105" height="44" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+      <text x="617" y="388" text-anchor="middle" font-size="11" fill="#085041" font-weight="600">Dismiss alert</text>
+      <text x="617" y="402" text-anchor="middle" font-size="10" fill="#555">Noted</text>
+
+      <line x1="350" y1="407" x2="350" y2="437" stroke="#444" stroke-width="1.5" marker-end="url(#a5)"/>
+      <text x="358" y="425" font-size="10" fill="#BA7517">Yes</text>
+      <rect x="210" y="441" width="280" height="44" rx="8" fill="#5DCAA5" stroke="#0F6E56" stroke-width="1.5"/>
+      <text x="350" y="460" text-anchor="middle" font-size="12" fill="#04342C" font-weight="600">Purchase order created</text>
+      <text x="350" y="474" text-anchor="middle" font-size="10" fill="#085041">Sent to supplier / ERP</text>
+      <line x1="350" y1="485" x2="350" y2="515" stroke="#444" stroke-width="1.5" marker-end="url(#a5)"/>
+
+      <circle cx="350" cy="520" r="10" fill="#085041"/>
+      <circle cx="350" cy="520" r="5" fill="#fff"/>
+    </svg>
+  </div>
+</div>
+
+<!-- AD-6: DISCOUNT ENGINE -->
+<div class="section" id="ad6">
+  <h2>AD-6 — Discount Engine at Checkout</h2>
+  <p class="desc">Shows how the discount engine evaluates and stacks multiple promotion types in priority order during checkout.</p>
+  <div class="diagram-wrap">
+    <svg width="700" height="620" viewBox="0 0 700 620">
+      <defs><marker id="a6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#444" stroke-width="1.5" stroke-linecap="round"/></marker>
+      <marker id="a6b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#BA7517" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+
+      <circle cx="350" cy="35" r="14" fill="#085041"/>
+      <line x1="350" y1="49" x2="350" y2="79" stroke="#444" stroke-width="1.5" marker-end="url(#a6)"/>
+      <rect x="210" y="83" width="280" height="44" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+      <text x="350" y="102" text-anchor="middle" font-size="12" fill="#085041" font-weight="600">Cart submitted for checkout</text>
+      <text x="350" y="116" text-anchor="middle" font-size="10" fill="#555">Items + quantities confirmed</text>
+      <line x1="350" y1="127" x2="350" y2="157" stroke="#444" stroke-width="1.5" marker-end="url(#a6)"/>
+
+      <!-- Coupon check -->
+      <polygon points="250,173 350,157 450,173 350,189" fill="#FAEEDA" stroke="#BA7517" stroke-width="1.5"/>
+      <text x="350" y="175" text-anchor="middle" font-size="11" fill="#633806" font-weight="600">Coupon code entered?</text>
+      <line x1="450" y1="173" x2="560" y2="173" stroke="#BA7517" stroke-width="1" marker-end="url(#a6b)"/>
+      <text x="460" y="167" font-size="10" fill="#BA7517">Yes</text>
+      <rect x="565" y="151" width="110" height="44" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.5"/>
+      <text x="620" y="170" text-anchor="middle" font-size="11" fill="#3C3489" font-weight="600">Apply coupon</text>
+      <text x="620" y="184" text-anchor="middle" font-size="10" fill="#534AB7">Deduct from total</text>
+
+      <line x1="350" y1="189" x2="350" y2="219" stroke="#444" stroke-width="1.5" marker-end="url(#a6)"/>
+      <text x="358" y="207" font-size="10" fill="#BA7517">No</text>
+
+      <!-- Loyalty check -->
+      <polygon points="250,235 350,219 450,235 350,251" fill="#FAEEDA" stroke="#BA7517" stroke-width="1.5"/>
+      <text x="350" y="237" text-anchor="middle" font-size="11" fill="#633806" font-weight="600">Loyalty points redeemable?</text>
+      <line x1="450" y1="235" x2="560" y2="235" stroke="#BA7517" stroke-width="1" marker-end="url(#a6b)"/>
+      <text x="460" y="229" font-size="10" fill="#BA7517">Yes</text>
+      <rect x="565" y="213" width="110" height="44" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.5"/>
+      <text x="620" y="232" text-anchor="middle" font-size="11" fill="#3C3489" font-weight="600">Apply points</text>
+      <text x="620" y="246" text-anchor="middle" font-size="10" fill="#534AB7">Deduct from total</text>
+
+      <line x1="350" y1="251" x2="350" y2="281" stroke="#444" stroke-width="1.5" marker-end="url(#a6)"/>
+      <text x="358" y="269" font-size="10" fill="#BA7517">No</text>
+
+      <!-- Scheduled discount check -->
+      <polygon points="250,297 350,281 450,297 350,313" fill="#FAEEDA" stroke="#BA7517" stroke-width="1.5"/>
+      <text x="350" y="299" text-anchor="middle" font-size="11" fill="#633806" font-weight="600">Scheduled promotion active?</text>
+      <line x1="450" y1="297" x2="560" y2="297" stroke="#BA7517" stroke-width="1" marker-end="url(#a6b)"/>
+      <text x="460" y="291" font-size="10" fill="#BA7517">Yes</text>
+      <rect x="565" y="275" width="110" height="44" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.5"/>
+      <text x="620" y="294" text-anchor="middle" font-size="11" fill="#3C3489" font-weight="600">Apply schedule</text>
+      <text x="620" y="308" text-anchor="middle" font-size="10" fill="#534AB7">% or flat off</text>
+
+      <line x1="350" y1="313" x2="350" y2="343" stroke="#444" stroke-width="1.5" marker-end="url(#a6)"/>
+      <text x="358" y="331" font-size="10" fill="#BA7517">No</text>
+
+      <!-- Bundle check -->
+      <polygon points="250,359 350,343 450,359 350,375" fill="#FAEEDA" stroke="#BA7517" stroke-width="1.5"/>
+      <text x="350" y="361" text-anchor="middle" font-size="11" fill="#633806" font-weight="600">Bundle deal triggered?</text>
+      <line x1="450" y1="359" x2="560" y2="359" stroke="#BA7517" stroke-width="1" marker-end="url(#a6b)"/>
+      <text x="460" y="353" font-size="10" fill="#BA7517">Yes</text>
+      <rect x="565" y="337" width="110" height="44" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.5"/>
+      <text x="620" y="356" text-anchor="middle" font-size="11" fill="#3C3489" font-weight="600">Apply bundle</text>
+      <text x="620" y="370" text-anchor="middle" font-size="10" fill="#534AB7">Buy X get Y</text>
+
+      <line x1="350" y1="375" x2="350" y2="405" stroke="#444" stroke-width="1.5" marker-end="url(#a6)"/>
+      <text x="358" y="393" font-size="10" fill="#BA7517">No</text>
+
+      <rect x="210" y="409" width="280" height="44" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.5"/>
+      <text x="350" y="428" text-anchor="middle" font-size="12" fill="#3C3489" font-weight="600">Calculate final total</text>
+      <text x="350" y="442" text-anchor="middle" font-size="10" fill="#534AB7">Subtotal + tax - all discounts</text>
+      <line x1="350" y1="453" x2="350" y2="483" stroke="#444" stroke-width="1.5" marker-end="url(#a6)"/>
+
+      <rect x="210" y="487" width="280" height="44" rx="8" fill="#5DCAA5" stroke="#0F6E56" stroke-width="1.5"/>
+      <text x="350" y="506" text-anchor="middle" font-size="12" fill="#04342C" font-weight="600">Display final amount to cashier</text>
+      <text x="350" y="520" text-anchor="middle" font-size="10" fill="#085041">Discount breakdown shown</text>
+      <line x1="350" y1="531" x2="350" y2="561" stroke="#444" stroke-width="1.5" marker-end="url(#a6)"/>
+
+      <rect x="210" y="565" width="280" height="44" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+      <text x="350" y="584" text-anchor="middle" font-size="12" fill="#085041" font-weight="600">Proceed to payment</text>
+      <text x="350" y="598" text-anchor="middle" font-size="10" fill="#555">Continue to AD-2</text>
+      <line x1="350" y1="609" x2="350" y2="619" stroke="#444" stroke-width="1.5"/>
+      <circle cx="350" cy="612" r="0"/>
+    </svg>
+  </div>
+</div>
+
+<footer>Smart POS System — Activity Diagrams &nbsp;|&nbsp; Version 1.0 &nbsp;|&nbsp; March 2026 &nbsp;|&nbsp; Confidential</footer>
+</body>
+</html>
